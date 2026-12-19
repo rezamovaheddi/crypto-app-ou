@@ -18,14 +18,21 @@ export function GlobalMarketHeader({
   updatedAt,
   hasError,
 }: GlobalMarketHeaderProps) {
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
+    const updateTime = () => {
       setNow(Date.now());
-    }, 30000);
+    };
 
-    return () => window.clearInterval(timer);
+    const timeout = window.setTimeout(updateTime, 0);
+
+    const interval = window.setInterval(updateTime, 30000);
+
+    return () => {
+      window.clearTimeout(timeout);
+      window.clearInterval(interval);
+    };
   }, []);
 
   return (
